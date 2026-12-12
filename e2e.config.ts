@@ -2,19 +2,20 @@ import { existsSync } from 'node:fs';
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import type { E2EConfig } from 'e2e';
 import { web } from '@e2e-dev/web';
+import { htmlReporter } from '@e2e-dev/html-reporter';
 
-// Charge .env s'il existe (il sera absent en CI)
+// Load .env if it exists (not in CI)
 const envFile = new URL('.env', import.meta.url);
 if (existsSync(envFile)) process.loadEnvFile(envFile);
 
 const google = createGoogleGenerativeAI({ apiKey: process.env.GEMINI_API_KEY });
 
 export default {
-  // Valeurs cachées au modèle et dans les rapports
+  // Hidden from the model and reports
   secrets: {
     saucePassword: 'secret_sauce',
   },
-  // Les modèles utilisés par l'agent
+  // AI model used by the agent
   agents: {
     default: {
       model: google('gemini-3.5-flash-lite'),
@@ -22,8 +23,10 @@ export default {
     },
   },
   targets: [{
-    // SauceDemo utilise data-test et non data-testid
+    // SauceDemo uses data-test, not data-testid
     engine: web({ testIdAttribute: 'data-test' }),
     app: { url: 'https://www.saucedemo.com' },
   }],
+  // Test reports
+  reporters: ['list', 'markdown', htmlReporter()],
 } satisfies E2EConfig;

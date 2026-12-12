@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-12T22:17:17.915Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"Ahmed\" into textbox \"First Name\"",
+        "target": {
+          "role": "textbox",
+          "name": "First Name",
+          "testId": "firstName",
+          "placeholder": "First Name"
+        },
+        "value": "Ahmed"
+      },
+      {
+        "name": "type",
+        "summary": "type \"QA\" into textbox \"Last Name\"",
+        "target": {
+          "role": "textbox",
+          "name": "Last Name",
+          "testId": "lastName",
+          "placeholder": "Last Name"
+        },
+        "value": "QA"
+      },
+      {
+        "name": "type",
+        "summary": "type \"2083\" into textbox \"Zip/Postal Code\"",
+        "target": {
+          "role": "textbox",
+          "name": "Zip/Postal Code",
+          "testId": "postalCode",
+          "placeholder": "Zip/Postal Code"
+        },
+        "value": "2083"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"Continue\"",
+        "target": {
+          "role": "button",
+          "name": "Continue",
+          "testId": "continue"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/checkout/checkout-successful-order.e2e.ts::standard%20user%20can%20place%20an%20order",
+      "targetId": "web",
+      "instructionDigest": "45bb81ffbc4bf3629b1c11cd11361990686f9661cf372c6168ad65eb57b54524",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "google.generative-ai",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "summary": "Filled first name 'Ahmed', last name 'QA', zip code '2083' and clicked Continue.",
+    "startPath": "/checkout-step-one.html",
+    "endPath": "/checkout-step-two.html",
+    "endAnchors": [
+      {
+        "text": "Checkout: Overview",
+        "testId": "title"
+      },
+      {
+        "text": "QTY",
+        "testId": "cart-quantity-label"
+      },
+      {
+        "text": "Description",
+        "testId": "cart-desc-label"
+      },
+      {
+        "text": "1",
+        "testId": "item-quantity"
+      },
+      {
+        "text": "Sauce Labs Fleece Jacket",
+        "testId": "inventory-item-name"
+      },
+      {
+        "text": "It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office.",
+        "testId": "inventory-item-desc"
+      },
+      {
+        "text": "$49.99",
+        "testId": "inventory-item-price"
+      },
+      {
+        "text": "Sauce Labs Backpack",
+        "testId": "inventory-item-name"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Checkout: Your Information",
+        "testId": "title"
+      },
+      {
+        "role": "textbox",
+        "name": "First Name",
+        "testId": "firstName",
+        "placeholder": "First Name"
+      },
+      {
+        "role": "textbox",
+        "name": "Last Name",
+        "testId": "lastName",
+        "placeholder": "Last Name"
+      },
+      {
+        "role": "textbox",
+        "name": "Zip/Postal Code",
+        "testId": "postalCode",
+        "placeholder": "Zip/Postal Code"
+      },
+      {
+        "role": "button",
+        "name": "Continue",
+        "testId": "continue",
+        "value": "Continue"
+      },
+      {
+        "role": "main",
+        "testId": "checkout-info-container"
+      },
+      {
+        "role": "form",
+        "name": "Checkout information"
+      }
+    ],
+    "endWaitMs": 10298,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "01621491348fc7ebe753e9f34b45cd24e14e7f0763814effc2a047cf375e7a91",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "2bd14da1b718569cb6a49dfa43004fd786d381e30e1b058cbd690d637a90ec44",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

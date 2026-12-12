@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-12T18:35:28.933Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "select",
+        "summary": "select \"Price (low to high)\" in combobox \"Sort products\"",
+        "target": {
+          "role": "combobox",
+          "name": "Sort products",
+          "testId": "product-sort-container"
+        },
+        "value": "Price (low to high)"
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/checkout/checkout-successful-order.e2e.ts::standard%20user%20can%20place%20an%20order",
+      "targetId": "web",
+      "instructionDigest": "a1b3691e83399c45f27a5723ddae689320767c3998b91c0201a5a4c8e8941fcf",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "google.generative-ai",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "summary": "Sorted products by price from low to high successfully.",
+    "startPath": "/inventory.html",
+    "endPath": "/inventory.html",
+    "endAnchors": [
+      {
+        "text": "Price (low to high)",
+        "testId": "active-option"
+      },
+      {
+        "role": "option",
+        "name": "Name (A to Z)"
+      },
+      {
+        "role": "option",
+        "name": "Price (low to high)",
+        "states": [
+          "selected"
+        ]
+      },
+      {
+        "role": "combobox",
+        "name": "Sort products",
+        "testId": "product-sort-container",
+        "value": "lohi"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Name (A to Z)",
+        "testId": "active-option"
+      },
+      {
+        "role": "option",
+        "name": "Name (A to Z)",
+        "states": [
+          "selected"
+        ]
+      },
+      {
+        "role": "option",
+        "name": "Price (low to high)"
+      },
+      {
+        "role": "combobox",
+        "name": "Sort products",
+        "testId": "product-sort-container",
+        "value": "az"
+      }
+    ],
+    "endWaitMs": 11353,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "01621491348fc7ebe753e9f34b45cd24e14e7f0763814effc2a047cf375e7a91",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "2bd14da1b718569cb6a49dfa43004fd786d381e30e1b058cbd690d637a90ec44",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

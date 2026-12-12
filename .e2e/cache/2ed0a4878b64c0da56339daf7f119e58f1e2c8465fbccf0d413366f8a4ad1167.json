@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-12T18:35:28.937Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"Add to cart\"",
+        "target": {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-onesie",
+          "twinsWithoutTestId": true
+        }
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"Add to cart\"",
+        "target": {
+          "role": "button",
+          "name": "Add to cart",
+          "testId": "add-to-cart-sauce-labs-bike-light",
+          "twinsWithoutTestId": true
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/checkout/checkout-successful-order.e2e.ts::standard%20user%20can%20place%20an%20order",
+      "targetId": "web",
+      "instructionDigest": "eca7eb443588afa92d752c22265de4e2919d8e85c0c68d2c70d9d41846192468",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "google.generative-ai",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "summary": "Added the two cheapest products (Sauce Labs Onesie and Sauce Labs Bike Light) to the cart.",
+    "startPath": "/inventory.html",
+    "endPath": "/inventory.html",
+    "endAnchors": [
+      {
+        "text": "2",
+        "testId": "shopping-cart-badge"
+      },
+      {
+        "role": "button",
+        "name": "Remove",
+        "testId": "remove-sauce-labs-onesie"
+      },
+      {
+        "role": "button",
+        "name": "Cart, 2 items",
+        "testId": "shopping-cart-link"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "button",
+        "name": "Cart, empty",
+        "testId": "shopping-cart-link"
+      }
+    ],
+    "endWaitMs": 10329,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "01621491348fc7ebe753e9f34b45cd24e14e7f0763814effc2a047cf375e7a91",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "2bd14da1b718569cb6a49dfa43004fd786d381e30e1b058cbd690d637a90ec44",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

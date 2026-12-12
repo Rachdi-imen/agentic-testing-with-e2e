@@ -11,3 +11,5 @@ node_modules/
 .env
 .e2e/results/
 .e2e/timings.json
+
+.e2e/report.html

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-12T22:17:17.882Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "select",
+        "summary": "select \"Price (high to low)\" in combobox \"Sort products\"",
+        "target": {
+          "role": "combobox",
+          "name": "Sort products",
+          "testId": "product-sort-container"
+        },
+        "value": "Price (high to low)"
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/checkout/checkout-successful-order.e2e.ts::standard%20user%20can%20place%20an%20order",
+      "targetId": "web",
+      "instructionDigest": "03a743f20e1781933584a51ccc9c1f26be2175cc2e9b01d1fd83139aa5f24692",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "google.generative-ai",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "summary": "Sorted products by price, high to low.",
+    "startPath": "/inventory.html",
+    "endPath": "/inventory.html",
+    "endAnchors": [
+      {
+        "text": "Price (high to low)",
+        "testId": "active-option"
+      },
+      {
+        "role": "option",
+        "name": "Name (A to Z)"
+      },
+      {
+        "role": "option",
+        "name": "Price (high to low)",
+        "states": [
+          "selected"
+        ]
+      },
+      {
+        "role": "image",
+        "name": "Sauce Labs Bike Light",
+        "testId": "inventory-item-sauce-labs-bike-light-img"
+      },
+      {
+        "role": "combobox",
+        "name": "Sort products",
+        "testId": "product-sort-container",
+        "value": "hilo"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Name (A to Z)",
+        "testId": "active-option"
+      },
+      {
+        "role": "option",
+        "name": "Name (A to Z)",
+        "states": [
+          "selected"
+        ]
+      },
+      {
+        "role": "option",
+        "name": "Price (high to low)"
+      },
+      {
+        "role": "combobox",
+        "name": "Sort products",
+        "testId": "product-sort-container",
+        "value": "az"
+      }
+    ],
+    "endWaitMs": 11303,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "01621491348fc7ebe753e9f34b45cd24e14e7f0763814effc2a047cf375e7a91",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "2bd14da1b718569cb6a49dfa43004fd786d381e30e1b058cbd690d637a90ec44",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-12T18:59:07.564Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"Cart, 2 items\"",
+        "target": {
+          "role": "button",
+          "name": "Cart, 2 items",
+          "testId": "shopping-cart-link"
+        }
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"Checkout\"",
+        "target": {
+          "role": "button",
+          "name": "Checkout",
+          "testId": "checkout"
+        }
+      },
+      {
+        "name": "type",
+        "summary": "type \"Ahmed\" into textbox \"First Name\"",
+        "target": {
+          "role": "textbox",
+          "name": "First Name",
+          "testId": "firstName",
+          "placeholder": "First Name"
+        },
+        "value": "Ahmed"
+      },
+      {
+        "name": "type",
+        "summary": "type \"QA\" into textbox \"Last Name\"",
+        "target": {
+          "role": "textbox",
+          "name": "Last Name",
+          "testId": "lastName",
+          "placeholder": "Last Name"
+        },
+        "value": "QA"
+      },
+      {
+        "name": "type",
+        "summary": "type \"2083\" into textbox \"Zip/Postal Code\"",
+        "target": {
+          "role": "textbox",
+          "name": "Zip/Postal Code",
+          "testId": "postalCode",
+          "placeholder": "Zip/Postal Code"
+        },
+        "value": "2083"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"Continue\"",
+        "target": {
+          "role": "button",
+          "name": "Continue",
+          "testId": "continue"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/checkout/checkout.e2e.ts::SauceDemo%20-%20Parcours%20Achat%20Hybride::connexion%2C%20ajout%20panier%2C%20extraction%20du%20prix%20et%20validation",
+      "targetId": "web",
+      "instructionDigest": "971136a7f51d3b54225351a2d64887904b44e626ebfbcd14a0849a795025d072",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "google.generative-ai",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "summary": "Opened the cart, clicked Checkout, filled First Name as Ahmed, Last Name as QA, and Zip/Postal Code as 2083, then continued to the overview page successfully.",
+    "startPath": "/inventory.html",
+    "endPath": "/checkout-step-two.html",
+    "endAnchors": [
+      {
+        "text": "Checkout: Overview",
+        "testId": "title"
+      },
+      {
+        "text": "QTY",
+        "testId": "cart-quantity-label"
+      },
+      {
+        "text": "Description",
+        "testId": "cart-desc-label"
+      },
+      {
+        "text": "1",
+        "testId": "item-quantity"
+      },
+      {
+        "text": "Payment Information:",
+        "testId": "payment-info-label"
+      },
+      {
+        "text": "SauceCard #31337",
+        "testId": "payment-info-value"
+      },
+      {
+        "text": "Shipping Information:",
+        "testId": "shipping-info-label"
+      },
+      {
+        "text": "Free Pony Express Delivery!",
+        "testId": "shipping-info-value"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Products",
+        "testId": "title"
+      },
+      {
+        "text": "Price (low to high)",
+        "testId": "active-option"
+      },
+      {
+        "role": "option",
+        "name": "Name (A to Z)"
+      },
+      {
+        "role": "option",
+        "name": "Name (Z to A)"
+      },
+      {
+        "role": "option",
+        "name": "Price (low to high)",
+        "states": [
+          "selected"
+        ]
+      },
+      {
+        "role": "option",
+        "name": "Price (high to low)"
+      },
+      {
+        "role": "image",
+        "name": "Sauce Labs Onesie",
+        "testId": "inventory-item-sauce-labs-onesie-img"
+      },
+      {
+        "role": "button",
+        "name": "Remove",
+        "testId": "remove-sauce-labs-onesie"
+      }
+    ],
+    "endWaitMs": 11016,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "01621491348fc7ebe753e9f34b45cd24e14e7f0763814effc2a047cf375e7a91",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "2bd14da1b718569cb6a49dfa43004fd786d381e30e1b058cbd690d637a90ec44",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
