@@ -16,7 +16,7 @@ Explorer une approche hybride du test end-to-end :
 
 | Élément | Choix |
 | --- | --- |
-| Framework | e2e v0.17.0 (moteur web, Playwright) |
+| Framework | e2e v0.26.1 (moteur web, Playwright) |
 | Langage | TypeScript |
 | Modèle | Gemini `gemini-3.5-flash-lite` |
 | Application testée | SauceDemo |
@@ -24,7 +24,7 @@ Explorer une approche hybride du test end-to-end :
 
 ## Installation
 
-Prérequis : Node.js 22, Git et une clé Gemini ([Google AI Studio](https://aistudio.google.com/apikey)).
+Prérequis : Node.js 24.8 ou plus (ou 22.22.3+ en branche 22), Git et une clé Gemini ([Google AI Studio](https://aistudio.google.com/apikey)).
 
 ```bash
 git clone https://github.com/VOTRE_COMPTE/agentic-testing-with-e2e.git
@@ -81,14 +81,14 @@ Test de login (`tests/01-login.e2e.ts`), une exécution de chaque, en local sous
 
 | Mesure | Cold Run | Warm Run |
 | --- | --- | --- |
-| Durée totale | 32,55 s | 5,54 s |
-| Durée du test | 28,97 s | 2,68 s |
-| Étape `agent.act` | 5,97 s | 813 ms |
+| Durée totale | 14,97 s | 9,92 s |
+| Durée du test | 11,41 s | 1,88 s |
+| Étape `agent.act` | 4,03 s | 620 ms |
 | Appels au modèle | 2 | 0 |
-| Tokens | 12,1 k | 0 |
+| Tokens | 15,5 k | 0 |
 | Cache | 1 missed | 1 replayed |
 
-Sur ce test, l'exécution complète est environ 6 fois plus rapide avec le cache.
+Avec le cache, le test lui-même est environ 6 fois plus rapide. La durée totale, qui inclut le démarrage, varie davantage d'une exécution à l'autre.
 
 ## Gestion des secrets
 

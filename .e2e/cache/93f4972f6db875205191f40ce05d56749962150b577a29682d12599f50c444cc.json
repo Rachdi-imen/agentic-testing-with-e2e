@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-12T18:19:35.389Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"standard_user\" into textbox \"Username\"",
+        "target": {
+          "role": "textbox",
+          "name": "Username",
+          "testId": "username",
+          "placeholder": "Username"
+        },
+        "value": "standard_user"
+      },
+      {
+        "name": "typeSecret",
+        "summary": "fill secret \"saucePassword\" into textbox \"Password\"",
+        "target": {
+          "role": "textbox",
+          "name": "Password",
+          "testId": "password",
+          "placeholder": "Password",
+          "inputPurpose": "password"
+        },
+        "secret": "saucePassword"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"Login\"",
+        "target": {
+          "role": "button",
+          "name": "Login",
+          "testId": "login-button"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/01-login.e2e.ts::standard_user%20can%20sign%20in",
+      "targetId": "web",
+      "instructionDigest": "2dbd7573de1b2356668414c13ae51aa2ae4fc402e8658f242c638d4f994b45ac",
+      "paramsDigest": "58771e698fc3a023b14c5fa780641af1f50f807dff1652d21314e0ec5b78acb7",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "google.generative-ai",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "summary": "Signed in successfully as standard_user and reached the products inventory page.",
+    "startPath": "/",
+    "endPath": "/inventory.html",
+    "endAnchors": [
+      {
+        "role": "button",
+        "name": "Open Menu"
+      },
+      {
+        "role": "image",
+        "name": "Open Menu",
+        "testId": "open-menu"
+      },
+      {
+        "role": "button",
+        "name": "Cart, empty",
+        "testId": "shopping-cart-link"
+      },
+      {
+        "text": "Products",
+        "testId": "title"
+      },
+      {
+        "text": "Name (A to Z)",
+        "testId": "active-option"
+      },
+      {
+        "role": "option",
+        "name": "Name (A to Z)",
+        "states": [
+          "selected"
+        ]
+      },
+      {
+        "role": "option",
+        "name": "Name (Z to A)"
+      },
+      {
+        "role": "option",
+        "name": "Price (low to high)"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "textbox",
+        "name": "Username",
+        "testId": "username",
+        "placeholder": "Username"
+      },
+      {
+        "role": "textbox",
+        "name": "Password",
+        "testId": "password",
+        "placeholder": "Password",
+        "inputPurpose": "password"
+      },
+      {
+        "role": "button",
+        "name": "Login",
+        "testId": "login-button",
+        "value": "Login"
+      },
+      {
+        "role": "heading",
+        "name": "Accepted usernames are:"
+      },
+      {
+        "role": "heading",
+        "name": "Password for all users:"
+      },
+      {
+        "role": "main",
+        "testId": "login-container"
+      },
+      {
+        "role": "form",
+        "name": "Login"
+      },
+      {
+        "testId": "login-credentials-container"
+      }
+    ],
+    "endWaitMs": 11467,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "01621491348fc7ebe753e9f34b45cd24e14e7f0763814effc2a047cf375e7a91",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "2bd14da1b718569cb6a49dfa43004fd786d381e30e1b058cbd690d637a90ec44",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

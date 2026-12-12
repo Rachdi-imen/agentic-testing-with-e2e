@@ -12,10 +12,10 @@
   "license": "ISC",
   "type": "module",
   "devDependencies": {
-    "@e2e-dev/web": "^0.12.0",
+    "@e2e-dev/web": "^0.17.2",
     "@types/node": "^26.6.12",
     "ai": "^7.0.0",
-    "e2e": "^0.17.0",
+    "e2e": "^0.26.1",
     "typescript": "^7.0.2",
     "zod": "^4.1.8"
   },

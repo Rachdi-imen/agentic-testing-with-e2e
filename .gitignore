@@ -10,3 +10,4 @@ node_modules/
 .e2e/videos/
 .env
 .e2e/results/
+.e2e/timings.json
