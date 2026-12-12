@@ -26,10 +26,10 @@ test('standard user can place an order', async ({ app, agent, screen }) => {
   await expect(screen.getByTestId('title')).toHaveText('Checkout: Overview');
 
   // Step 5: Check the total price
-  const summary = await agent.extract('the total price with tax', {
+  const orderTotal  = await agent.extract('the total price with tax', {
     schema: z.object({ totalAmount: z.string() }),
   });
-  console.log('Total:', summary.totalAmount);
+  console.log('Total:', orderTotal .totalAmount);
   await expect(screen.getByTestId('total-label')).toHaveText('Total: $86.38');
 
   // Step 6: Finish the order
