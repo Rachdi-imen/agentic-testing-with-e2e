@@ -1,16 +1,8 @@
 # agentic-testing-with-e2e
 
-> Agentic end-to-end testing with [e2e](https://github.com/e2e-inc/e2e), demonstrated on [SauceDemo](https://www.saucedemo.com).
+> Agentic end-to-end testing with [e2e](https://github.com/e2e-inc/e2e) on [SauceDemo](https://www.saucedemo.com): AI steps, exact assertions and replay cache.
 
-**Statut : en cours de construction.** Le test de login passe, avec rejeu depuis le cache.
-
-## Objectif
-
-Explorer une approche hybride du test end-to-end :
-
-- **des actions en langage naturel**, réalisées par un agent IA ;
-- **des assertions déterministes**, pour les vérifications exactes ;
-- **un cache de rejeu**, pour limiter les appels au modèle.
+Projet de démonstration : tester une boutique en ligne avec un agent IA, puis vérifier ses résultats en tant que QA.
 
 ## Stack
 
@@ -18,13 +10,20 @@ Explorer une approche hybride du test end-to-end :
 | --- | --- |
 | Framework | e2e v0.26.1 (moteur web, Playwright) |
 | Langage | TypeScript |
-| Modèle | Gemini `gemini-3.5-flash-lite` |
-| Application testée | SauceDemo |
-| CI | GitHub Actions (prévue) |
+| Modèle | Gemini `gemini-3.5-flash-lite` (offre gratuite) |
+| CI | GitHub Actions |
+
+## Tests
+
+| Fichier | Vérifie | Dans la CI |
+| --- | --- | --- |
+| `tests/checkout/checkout-successful-order.e2e.ts` | Une commande complète, avec contrôle du total | Oui |
+| `tests/auth/login-locked-user.e2e.ts` | Le message d'erreur d'un compte bloqué | Non |
+| `tests/bugs/products-wrong-images.e2e.ts` | Des images différentes par produit (échoue : bug connu) | Non |
 
 ## Installation
 
-Prérequis : Node.js 24.8 ou plus (ou 22.22.3+ en branche 22), Git et une clé Gemini ([Google AI Studio](https://aistudio.google.com/apikey)).
+Prérequis : Node.js 24.8+ (ou 22.22.3+ en branche 22), Git et une clé Gemini ([Google AI Studio](https://aistudio.google.com/apikey)).
 
 ```bash
 git clone https://github.com/VOTRE_COMPTE/agentic-testing-with-e2e.git
@@ -33,66 +32,65 @@ npm install
 npx @e2e-dev/web install chromium
 ```
 
-Créer un fichier `.env` à la racine :
+Créer un fichier `.env` à la racine (ignoré par Git) :
 
 ```text
 GEMINI_API_KEY=votre_cle
 ```
 
-Ce fichier est ignoré par Git.
-
-## Lancer les tests
+## Commandes
 
 ```bash
-npx tsc        # vérification des types
-npx e2e run    # exécution des tests
+npx tsc                        # vérifier les types
+npx e2e run tests/checkout     # lancer le checkout
+npx e2e run tests/auth         # lancer le test du compte bloqué
 ```
 
-## Structure
-
-```text
-.
-├── e2e.config.ts    # modèle, navigateur, application testée
-├── tests/           # scénarios de test
-├── tsconfig.json    # configuration TypeScript
-└── package.json
-```
-
-## Scénarios prévus
-
-- [x] Login avec `standard_user`
-- [ ] Parcours d'achat : tri par prix, 2 produits, checkout, total extrait et vérifié
-- [ ] Erreur de connexion avec `locked_out_user`
-- [ ] Exploration autonome avec `problem_user`
-- [ ] CI GitHub Actions avec `--strict-cache`
+Le rapport HTML est généré dans `.e2e/report.html`.
 
 ## Architecture hybride
 
 | Primitive | Usage | Appel au modèle |
 | --- | --- | --- |
 | `agent.act` | Réaliser une action | Au premier passage, puis rejeu depuis le cache |
-| `agent.assert` | Vérification sémantique | À chaque exécution |
+| `agent.assert` | Vérification en langage naturel | À chaque exécution |
 | `agent.extract` | Lire une donnée | À chaque exécution |
 | `expect` | Vérification exacte | Aucun |
 
-## Cold Run vs Warm Run
+Le mot de passe est déclaré dans `secrets` et transmis avec `secrets.get()`, ce qui le masque pour le modèle et dans les rapports.
 
-Test de login (`tests/01-login.e2e.ts`), une exécution de chaque, en local sous Windows.
+## Résultats du cache (checkout)
 
-| Mesure | Cold Run | Warm Run |
+| Mesure | Avant cache* | Avec cache |
 | --- | --- | --- |
-| Durée totale | 14,97 s | 9,92 s |
-| Durée du test | 11,41 s | 1,88 s |
-| Étape `agent.act` | 4,03 s | 620 ms |
-| Appels au modèle | 2 | 0 |
-| Tokens | 15,5 k | 0 |
-| Cache | 1 missed | 1 replayed |
+| Durée du test | 19,86 s | 6,43 s |
+| Appels au modèle | 10 | 2 |
+| Tokens | 71,4 k | 2,9 k |
 
-Avec le cache, le test lui-même est environ 6 fois plus rapide. La durée totale, qui inclut le démarrage, varie davantage d'une exécution à l'autre.
+\* L'étape de connexion était déjà en cache. Une exécution de chaque, en local sous Windows.
 
-## Gestion des secrets
+## Exploration avec `problem_user`
 
-Le mot de passe est déclaré dans `secrets` (`e2e.config.ts`) et transmis à l'agent avec `secrets.get()`. Il est masqué dans les requêtes au modèle et dans les rapports. Ici, il s'agit du mot de passe public de démonstration de SauceDemo.
+```bash
+npx e2e explore "Log in as problem_user with password secret_sauce and find bugs on the products page" --max-steps 5
+```
+
+En 90 secondes (25 appels, 223,5 k tokens), l'agent a signalé 3 anomalies, confirmées ensuite à la main :
+
+1. L'ajout au panier ne fonctionne pas correctement.
+2. Le formulaire de checkout ne se remplit pas correctement.
+3. Le tri des produits ne fonctionne pas.
+
+Il n'a pas signalé que **tous les produits affichent la même image**. Un test ciblé avec `vision: true` l'a détecté :
+
+![Le test visuel échoue : tous les produits ont la même image](docs/visual-bug.png)
+
+**Ce que j'en retiens :** l'agent accélère l'exploration, mais il ne remplace pas la vérification par un QA.
+
+## CI
+
+À chaque push sur `main`, GitHub Actions lance le test de checkout avec `--strict-cache` : les actions `agent.act` sont rejouées sans appel au modèle. `agent.extract` et `agent.assert` l'appellent toujours, d'où le secret `GEMINI_API_KEY`.
+
 
 
 **Imen Rachdi**, QA Automation Engineer
