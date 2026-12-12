@@ -2,7 +2,7 @@
 
 > Agentic end-to-end testing with [e2e](https://github.com/e2e-inc/e2e), demonstrated on [SauceDemo](https://www.saucedemo.com).
 
-**Statut : en cours de construction.**
+**Statut : en cours de construction.** Le test de login passe, avec rejeu depuis le cache.
 
 ## Objectif
 
@@ -16,7 +16,7 @@ Explorer une approche hybride du test end-to-end :
 
 | Élément | Choix |
 | --- | --- |
-| Framework | e2e (moteur web, Playwright) |
+| Framework | e2e v0.17.0 (moteur web, Playwright) |
 | Langage | TypeScript |
 | Modèle | Gemini `gemini-3.5-flash-lite` |
 | Application testée | SauceDemo |
@@ -60,7 +60,7 @@ npx e2e run    # exécution des tests
 
 ## Scénarios prévus
 
-- [ ] Login avec `standard_user`
+- [x] Login avec `standard_user`
 - [ ] Parcours d'achat : tri par prix, 2 produits, checkout, total extrait et vérifié
 - [ ] Erreur de connexion avec `locked_out_user`
 - [ ] Exploration autonome avec `problem_user`
@@ -77,13 +77,22 @@ npx e2e run    # exécution des tests
 
 ## Cold Run vs Warm Run
 
-Les mesures seront ajoutées après les premières exécutions.
+Test de login (`tests/01-login.e2e.ts`), une exécution de chaque, en local sous Windows.
 
 | Mesure | Cold Run | Warm Run |
 | --- | --- | --- |
-| Durée | à mesurer | à mesurer |
-| Appels au modèle | à mesurer | à mesurer |
-| Tokens | à mesurer | à mesurer |
+| Durée totale | 32,55 s | 5,54 s |
+| Durée du test | 28,97 s | 2,68 s |
+| Étape `agent.act` | 5,97 s | 813 ms |
+| Appels au modèle | 2 | 0 |
+| Tokens | 12,1 k | 0 |
+| Cache | 1 missed | 1 replayed |
+
+Sur ce test, l'exécution complète est environ 6 fois plus rapide avec le cache.
+
+## Gestion des secrets
+
+Le mot de passe est déclaré dans `secrets` (`e2e.config.ts`) et transmis à l'agent avec `secrets.get()`. Il est masqué dans les requêtes au modèle et dans les rapports. Ici, il s'agit du mot de passe public de démonstration de SauceDemo.
 
 
 **Imen Rachdi**, QA Automation Engineer

@@ -10,6 +10,11 @@ if (existsSync(envFile)) process.loadEnvFile(envFile);
 const google = createGoogleGenerativeAI({ apiKey: process.env.GEMINI_API_KEY });
 
 export default {
+  // Valeurs cachées au modèle et dans les rapports
+  secrets: {
+    saucePassword: 'secret_sauce',
+  },
+  // Les modèles utilisés par l'agent
   agents: {
     default: {
       model: google('gemini-3.5-flash-lite'),
