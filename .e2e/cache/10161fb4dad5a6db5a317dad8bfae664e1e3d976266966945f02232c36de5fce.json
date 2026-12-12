@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-12T22:57:28.050Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"locked_out_user\" into textbox \"Username\"",
+        "target": {
+          "role": "textbox",
+          "name": "Username",
+          "testId": "username",
+          "placeholder": "Username"
+        },
+        "value": "locked_out_user"
+      },
+      {
+        "name": "typeSecret",
+        "summary": "fill secret \"saucePassword\" into textbox \"Password\"",
+        "target": {
+          "role": "textbox",
+          "name": "Password",
+          "testId": "password",
+          "placeholder": "Password",
+          "inputPurpose": "password"
+        },
+        "secret": "saucePassword"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"Login\"",
+        "target": {
+          "role": "button",
+          "name": "Login",
+          "testId": "login-button"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/auth/login-locked-user.e2e.ts::locked%20user%20cannot%20log%20in",
+      "targetId": "web",
+      "instructionDigest": "0fea8afa57faa306dfbaad5a11a366993a2a4ce6f80eb1e398bbe66a0b7f8ede",
+      "paramsDigest": "64093f22a359bb4e0be29ceec1d25e4b7abe43bb569a96cf805b7fb728b85acb",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "google.generative-ai",
+      "model": "gemini-3.5-flash-lite"
+    },
+    "summary": "Logged in with username locked_out_user and password.",
+    "startPath": "/",
+    "endPath": "/",
+    "endAnchors": [
+      {
+        "role": "alert",
+        "name": "Dismiss error Epic sadface: Sorry, this user has been locked out.",
+        "text": "Epic sadface: Sorry, this user has been locked out.",
+        "testId": "error"
+      },
+      {
+        "role": "textbox",
+        "name": "Username",
+        "testId": "username",
+        "placeholder": "Username",
+        "value": "locked_out_user"
+      },
+      {
+        "role": "button",
+        "name": "Dismiss error",
+        "testId": "error-button"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "textbox",
+        "name": "Username",
+        "testId": "username",
+        "placeholder": "Username"
+      }
+    ],
+    "endWaitMs": 10235,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "01621491348fc7ebe753e9f34b45cd24e14e7f0763814effc2a047cf375e7a91",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "2bd14da1b718569cb6a49dfa43004fd786d381e30e1b058cbd690d637a90ec44",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
