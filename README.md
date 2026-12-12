@@ -26,7 +26,7 @@ Projet de démonstration : tester une boutique en ligne avec un agent IA, puis v
 Prérequis : Node.js 24.8+ (ou 22.22.3+ en branche 22), Git et une clé Gemini ([Google AI Studio](https://aistudio.google.com/apikey)).
 
 ```bash
-git clone https://github.com/VOTRE_COMPTE/agentic-testing-with-e2e.git
+git clone https://github.com/Rachdi-imen/agentic-testing-with-e2e   
 cd agentic-testing-with-e2e
 npm install
 npx @e2e-dev/web install chromium
