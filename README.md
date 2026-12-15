@@ -1,5 +1,7 @@
 # agentic-testing-with-e2e
 
+[![E2E tests](https://github.com/Rachdi-imen/agentic-testing-with-e2e/actions/workflows/e2e.yml/badge.svg)](https://github.com/Rachdi-imen/agentic-testing-with-e2e/actions/workflows/e2e.yml)
+
 > Agentic end-to-end testing with [e2e](https://github.com/e2e-inc/e2e) on [SauceDemo](https://www.saucedemo.com): AI steps, exact assertions and replay cache.
 
 Projet de démonstration : tester une boutique en ligne avec un agent IA, puis vérifier ses résultats en tant que QA.
