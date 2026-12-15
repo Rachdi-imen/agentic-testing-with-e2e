@@ -69,7 +69,6 @@ Le mot de passe est déclaré dans `secrets` et transmis avec `secrets.get()`, c
 | Appels au modèle | 10 | 2 |
 | Tokens | 71,4 k | 2,9 k |
 
-\* L'étape de connexion était déjà en cache. Une exécution de chaque, en local sous Windows.
 
 ## Exploration avec `problem_user`
 
