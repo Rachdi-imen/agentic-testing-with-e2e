@@ -6,6 +6,12 @@
 
 Projet de démonstration : tester une boutique en ligne avec un agent IA, puis vérifier ses résultats en tant que QA.
 
+## En bref
+
+- **Checkout** : de 106,4 k à 2,9 k tokens, et de 14 à 2 appels au modèle, grâce au cache.
+- **Exploration** : 3 anomalies trouvées par l'agent, confirmées à la main.
+- **Vision** : un bug visuel détecté par un test ciblé.
+
 ## Stack
 
 | Élément | Choix |
@@ -28,7 +34,7 @@ Projet de démonstration : tester une boutique en ligne avec un agent IA, puis v
 Prérequis : Node.js 24.8+ (ou 22.22.3+ en branche 22), Git et une clé Gemini ([Google AI Studio](https://aistudio.google.com/apikey)).
 
 ```bash
-git clone https://github.com/Rachdi-imen/agentic-testing-with-e2e   
+git clone https://github.com/Rachdi-imen/agentic-testing-with-e2e.git
 cd agentic-testing-with-e2e
 npm install
 npx @e2e-dev/web install chromium
@@ -63,12 +69,13 @@ Le mot de passe est déclaré dans `secrets` et transmis avec `secrets.get()`, c
 
 ## Résultats du cache (checkout)
 
-| Mesure | Avant cache* | Avec cache |
+| Mesure | En direct (`--no-cache`) | Avec cache |
 | --- | --- | --- |
-| Durée du test | 19,86 s | 6,43 s |
-| Appels au modèle | 10 | 2 |
-| Tokens | 71,4 k | 2,9 k |
+| Tokens | 106,4 k | 2,9 k |
+| Appels au modèle | 14 | 2 |
+| Durée | 21,72 s | 10,06 s |
 
+Une exécution de chaque, en local sous Windows. Les 2 appels restants sont `agent.extract` et `agent.assert`.
 
 ## Exploration avec `problem_user`
 
@@ -82,16 +89,22 @@ En 90 secondes (25 appels, 223,5 k tokens), l'agent a signalé 3 anomalies, conf
 2. Le formulaire de checkout ne se remplit pas correctement.
 3. Le tri des produits ne fonctionne pas.
 
-Il n'a pas signalé que **tous les produits affichent la même image**. Un test ciblé avec `vision: true` l'a détecté :
+Cette première exploration n'a pas signalé que **tous les produits affichent la même image**. Un test ciblé avec `vision: true` l'a détecté :
 
 ![Le test visuel échoue : tous les produits ont la même image](docs/visual-bug.png)
 
-**Ce que j'en retiens :** l'agent accélère l'exploration, mais il ne remplace pas la vérification par un QA.
+Une seconde exploration, avec un objectif plus précis (rester sur la page des produits et vérifier l'image, le nom, le bouton d'ajout et le bouton de retrait), a aussi signalé ce bug, en 27 secondes.
+
+**Ce que j'en retiens :** plus l'objectif est précis, meilleur est le résultat, et l'agent ne remplace pas la vérification par un QA.
 
 ## CI
 
 À chaque push sur `main`, GitHub Actions lance le test de checkout avec `--strict-cache` : les actions `agent.act` sont rejouées sans appel au modèle. `agent.extract` et `agent.assert` l'appellent toujours, d'où le secret `GEMINI_API_KEY`.
 
+## Remerciements
 
+Merci à l'équipe [e2e](https://github.com/e2e-inc/e2e) pour ce framework open source.
+
+## Auteure
 
 **Imen Rachdi**, QA Automation Engineer
